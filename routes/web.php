@@ -1,7 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PortfolioController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// 4 Menu Utama
+Route::get('/', [PortfolioController::class, 'home']);
+Route::get('/jasa-foto-video', [PortfolioController::class, 'jasaFotoVidio']);
+Route::get('/jasa-jasa-desain', [PortfolioController::class, 'jasaDesain']);
+Route::get('/portofolio', [PortfolioController::class, 'portfolio']);
