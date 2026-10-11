@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('klien');      // Kolom 4
             $table->string('tahun');      // Kolom 5
             $table->string('gambar');     // Kolom 6 (URL atau nama file gambar)
+            $table->text('galeri')->nullable();
             $table->timestamps();
         });
     }

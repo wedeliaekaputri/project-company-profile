@@ -1,27 +1,102 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-6 py-12">
-    <h1 class="text-3xl font-bold text-gray-900 mb-4">Jasa Foto & Video</h1>
-    <p class="text-gray-600 mb-10 max-w-2xl">Kami melayani berbagai kebutuhan fotografi dan videografi profesional dengan standar kualitas tinggi untuk berbagai jenis industri.</p>
+<div class="max-w-5xl mx-auto px-6 py-12">
+    <!-- Judul Utama Halaman -->
+    <div class="text-center max-w-2xl mx-auto mb-16">
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900 mb-4">Jasa Foto & Video</h1>
+        <p class="text-base text-gray-600">Berikut adalah ragam layanan fotografi dan videografi profesional kami untuk memenuhi berbagai kebutuhan visual bisnis dan acara Anda.</p>
+    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-            <h3 class="font-bold text-lg mb-2 text-gray-900">Food Photography</h3>
-            <p class="text-sm text-gray-600">Pemotretan produk makanan dan minuman dengan teknik pencahayaan profesional untuk menu restoran, kafe, dan katalog kuliner.</p>
+    <div class="space-y-20">
+        
+        <!-- 1. FOOD PHOTOGRAPHY -->
+        <div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">1. Food Photography</h2>
+            
+            <!-- 3 Gambar Jejer di Atas (Menggunakan object-contain/cover agar aman) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="h-72 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/cg1.jpg') }}" alt="Food Photography 1" class="w-full h-full object-cover hover:scale-105 transition duration-500 rounded-lg">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/cin6.jpg') }}" alt="Food Photography 2" class="w-full h-full object-cover hover:scale-105 transition duration-500 rounded-lg">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/po3.jpg') }}" alt="Food Photography 3" class="w-full h-full object-cover hover:scale-105 transition duration-500 rounded-lg">
+                </div>
+            </div>
+
+            <!-- Paragraf Penjelasan -->
+            <p class="text-base text-gray-700 leading-relaxed">
+                Pemotretan produk makanan dan minuman dengan teknik pencahayaan profesional untuk buku menu restoran, kafe, dan katalog kuliner. Kami mengutamakan detail tekstur dan kesegaran warna hidangan agar tampak lebih menggugah selera, meningkatkan daya tarik visual, serta mendongkrak minat beli pelanggan terhadap menu restoran Anda.
+            </p>
         </div>
-        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-            <h3 class="font-bold text-lg mb-2 text-gray-900">Interior Photography</h3>
-            <p class="text-sm text-gray-600">Dokumentasi arsitektur dan interior ruang hotel, apartemen, kafe, dan kantor dengan sudut pandang terbaik.</p>
+
+
+        <!-- 2. COMPANY PROFILE PHOTOGRAPHY -->
+        <div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">2. Company Profile Photography</h2>
+            
+            <!-- 3 Gambar Jejer di Atas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="h-72 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/ho1.jpg') }}" alt="Company Profile 1" class="w-full h-full object-cover hover:scale-105 transition duration-500 rounded-lg">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/ho2.jpg') }}" alt="Company Profile 2" class="w-full h-full object-cover hover:scale-105 transition duration-500 rounded-lg">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/ho3.jpg') }}" alt="Company Profile 3" class="w-full h-full object-cover hover:scale-105 transition duration-500 rounded-lg">
+                </div>
+            </div>
+
+            <!-- Paragraf Penjelasan -->
+            <p class="text-base text-gray-700 leading-relaxed">
+                Dokumentasi fotografi arsitektur interior ruang hotel, kafe, kantor, serta potret aktivitas profesional perusahaan. Layanan ini dirancang khusus untuk memperkuat citra dan kredibilitas bisnis Anda melalui tangkapan visual ruang yang megah, bersih, serta representasi suasana kerja yang dinamis dan terpercaya.
+            </p>
         </div>
-        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-            <h3 class="font-bold text-lg mb-2 text-gray-900">Product Photography</h3>
-            <p class="text-sm text-gray-600">Commercial shoot untuk produk komersial seperti sepatu, kosmetik, fashion, dan aksesoris dengan konsep studio minimalis.</p>
+
+
+        <!-- 3. PRODUCT PHOTOGRAPHY -->
+        <div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">3. Product Photography</h2>
+            
+            <!-- 3 Gambar Jejer di Atas (Menggunakan object-contain agar foto portrait tidak terpotong) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="h-80 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/r5.jpg') }}" alt="Product Photography 1" class="max-h-full max-w-full object-contain hover:scale-105 transition duration-500">
+                </div>
+                <div class="h-80 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/r6.jpg') }}" alt="Product Photography 2" class="max-h-full max-w-full object-contain hover:scale-105 transition duration-500">
+                </div>
+                <div class="h-80 rounded-xl overflow-hidden shadow-sm bg-gray-50 flex items-center justify-center p-2 border border-gray-100">
+                    <img src="{{ asset('images/jasa-foto-vidio/r7.jpg') }}" alt="Product Photography 3" class="max-h-full max-w-full object-contain hover:scale-105 transition duration-500">
+                </div>
+            </div>
+
+            <!-- Paragraf Penjelasan -->
+            <p class="text-base text-gray-700 leading-relaxed">
+                Commercial product shoot untuk katalog brand lokal seperti sepatu, kosmetik, fashion, dan berbagai aksesoris pendukung. Kami menggunakan konsep studio minimalis dengan penataan cahaya presisi tinggi untuk menonjolkan keunggulan produk secara detail demi keperluan promosi e-commerce maupun media sosial.
+            </p>
         </div>
-        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-            <h3 class="font-bold text-lg mb-2 text-gray-900">Videografi Profile</h3>
-            <p class="text-sm text-gray-600">Produksi video profil perusahaan, promosi produk, hingga liputan acara dokumenter beresolusi tinggi.</p>
+
+
+        <!-- 4. VIDEOGRAFI -->
+        <div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">4. Videografi (Reels, Dokumentasi, Stopmotion dan Cinematic)</h2>
+            
+            <!-- Embed Video YouTube -->
+            <div class="rounded-xl overflow-hidden shadow-sm bg-black mb-6 aspect-video w-full">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/4CuKz0WDihQ" title="Videografi Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <!-- Paragraf Penjelasan -->
+            <p class="text-base text-gray-700 leading-relaxed">
+                Produksi video kreatif dan komprehensif mencakup pembuatan Reels Instagram yang tren, video dokumentasi acara perusahaan, stopmotion interaktif yang unik, hingga video bernuansa cinematic beresolusi tinggi. Kami siap membantu menyampaikan cerita dan pesan brand Anda secara visual melalui karya video yang dinamis dan berkesan.
+            </p>
         </div>
+
     </div>
 </div>
 @endsection

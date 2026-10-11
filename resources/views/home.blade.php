@@ -11,7 +11,7 @@
             Selamat datang di <span class="font-semibold text-gray-900">jasafotojakarta.com</span>. Kami menyediakan layanan dokumentasi fotografi komersial, makanan, interior, hingga desain grafis kreatif untuk meningkatkan kualitas visual brand dan bisnis Anda.
         </p>
         <div class="flex justify-center gap-4">
-            <a href="/jasa-foto-video" class="bg-gray-900 text-white px-6 py-3 rounded-md font-medium hover:bg-gray-800 transition">Layanan Kami</a>
+            <a href="/alur-kerja" class="bg-gray-900 text-white px-6 py-3 rounded-md font-medium hover:bg-gray-800 transition">Lihat Jasa Kami</a>
             <a href="/portofolio" class="bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-md font-medium hover:bg-gray-100 transition">Jelajahi Portofolio</a>
         </div>
     </div>

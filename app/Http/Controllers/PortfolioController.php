@@ -13,7 +13,7 @@ class PortfolioController extends Controller
     }
 
     // Menu 2: Jasa Foto & Video
-    public function jasaFoto() {
+    public function jasaFotoVidio() {
         return view('jasa-foto-vidio');
     }
 
@@ -26,5 +26,16 @@ class PortfolioController extends Controller
     public function portfolio() {
         $portfolios = Portfolio::all(); // Mengambil seluruh data portofolio
         return view('portfolio', compact('portfolios'));
+    }
+
+    // Menu Detail Portofolio (Saat salah satu kartu diklik)
+    public function show($id) {
+        $portfolio = Portfolio::findOrFail($id);
+        return view('portfolio-detail', compact('portfolio'));
+    }
+
+    // Menu Tambahan: Alur Kerja / Cara Kerja JFJ
+    public function alurKerja() {
+        return view('alur-kerja');
     }
 }
