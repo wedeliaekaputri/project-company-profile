@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="max-w-5xl mx-auto px-6 py-12">
-    <!-- Bagian Teks Sambutan -->
+
     <div class="text-center max-w-3xl mx-auto mb-16">
         <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl mb-6">
             Profesional Photography & Design Studio di Jakarta
@@ -16,7 +16,6 @@
         </div>
     </div>
 
-    <!-- Bagian Slider / Carousel Foto Portofolio Home -->
     <div class="max-w-4xl mx-auto mb-16">
         <h2 class="text-2xl font-bold text-gray-900 text-center mb-6">Galeri Unggulan</h2>
         
@@ -61,16 +60,14 @@
         </div>
     </div>
 
-    <!-- BAGIAN TESTIMONI -->
     <div class="pt-8 border-t border-gray-200">
         <div class="text-center max-w-2xl mx-auto mb-10">
             <h2 class="text-3xl font-bold tracking-tight text-gray-900 mb-2">TESTIMONI</h2>
             <p class="text-sm text-gray-600">Apa kata para publik figur dan mitra bisnis mengenai layanan kami.</p>
         </div>
 
-        <!-- 1. Grid Video YouTube -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <!-- Video 1: Baim Wong -->
+           
             <div class="bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
                 <div class="relative h-44 w-full bg-black">
                     <iframe class="w-full h-full" src="https://www.youtube.com/embed/vuZ9PX4_UDU" title="Baim Wong Testimoni" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -81,7 +78,7 @@
                 </div>
             </div>
 
-            <!-- Video 2: Ria Ricis -->
+          
             <div class="bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
                 <div class="relative h-44 w-full bg-black">
                     <iframe class="w-full h-full" src="https://www.youtube.com/embed/eckpfc3US-U" title="Ria Ricis Testimoni" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -92,7 +89,7 @@
                 </div>
             </div>
 
-            <!-- Video 3: Teuku Wisnu -->
+           
             <div class="bg-white rounded-lg overflow-hidden border border-gray-200 shadow-sm">
                 <div class="relative h-44 w-full bg-black">
                     <iframe class="w-full h-full" src="https://www.youtube.com/embed/MK8hc93eplE" title="Teuku Wisnu Testimoni" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -104,9 +101,8 @@
             </div>
         </div>
 
-        <!-- 2. Grid Testimoni Teks -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Testimoni 1 -->
+          
             <div class="bg-gray-100 p-6 rounded-lg flex flex-col justify-between">
                 <p class="text-sm text-gray-700 mb-6 leading-relaxed">
                     "Untuk kualitas foto, ga nyesel dengan harga yang pas dapat hasil yang oke. Secara keseluruhan saya suka dengan Jasafotojakarta.com, Thank you 🙂"
@@ -117,7 +113,7 @@
                 </div>
             </div>
 
-            <!-- Testimoni 2 -->
+         
             <div class="bg-gray-100 p-6 rounded-lg flex flex-col justify-between">
                 <p class="text-sm text-gray-700 mb-6 leading-relaxed">
                     "Thanks to Jasafotojakarta.com crew untuk hasil foto yang bagus, jernih. Editan foto juga bagus. Permintaan selesai pada deadline yang tepat. Sangat profesional. Semoga makin sukses kedepannya. Terima kasih!"
@@ -128,7 +124,7 @@
                 </div>
             </div>
 
-            <!-- Testimoni 3 -->
+           
             <div class="bg-gray-100 p-6 rounded-lg flex flex-col justify-between">
                 <p class="text-sm text-gray-700 mb-6 leading-relaxed">
                     "Terima kasih untuk pelayanan yang baik dan hasil yang oke banget. Bisnis kami jadi lebih mudah sekarang! Dengan pelayanan yang memuaskan seperti ini, saya yakin Jasafotojakarta.com akan nambah banyak kliennya."
@@ -139,7 +135,7 @@
                 </div>
             </div>
 
-            <!-- Testimoni 4 -->
+          
             <div class="bg-gray-100 p-6 rounded-lg flex flex-col justify-between">
                 <p class="text-sm text-gray-700 mb-6 leading-relaxed">
                     "Pas banget hasil foto plus editan untuk ke Timoer Shoes. Hasil fotonya bagus. Editannya detail, jadi look akhirnya mantaap. Pokoknya keren deh. Buat yang lagi nyari nyari studio foto produk langsung aja ke Jasafotojakarta.com. Highly recommended!"

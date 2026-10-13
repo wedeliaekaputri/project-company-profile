@@ -12,7 +12,6 @@ class PortfolioSeeder extends Seeder
      */
     public function run(): void
     {
-        // Bersihkan data lama agar tidak menumpuk duplikat
         Portfolio::truncate();
 
         $data = [

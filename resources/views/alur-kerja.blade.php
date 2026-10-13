@@ -2,7 +2,6 @@
 
 @section('content')
 <div class="max-w-5xl mx-auto px-6 py-16" x-data="{ selectedPackage: 'full' }">
-    <!-- Judul Halaman -->
     <div class="text-center max-w-2xl mx-auto mb-16">
         <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl mb-4">
             Alur Kerja & Paket Layanan Kami
@@ -12,13 +11,12 @@
         </p>
     </div>
 
-    <!-- BAGIAN PILIHAN PAKET FOTO (Bisa Diklik & Berubah Warna Hitam) -->
     <div class="mb-20">
         <h2 class="text-2xl font-bold text-gray-900 text-center mb-4">Pilihan Paket Layanan</h2>
         <p class="text-center text-sm text-gray-500 mb-8">Klik salah satu paket di bawah untuk melihat detail pilihan Anda.</p>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Paket Starter -->
+    
             <div @click="selectedPackage = 'starter'" 
                  :class="selectedPackage === 'starter' ? 'bg-gray-900 text-white shadow-lg scale-105 border-gray-900' : 'bg-white text-gray-800 border-gray-200 hover:border-gray-400'"
                  class="p-6 rounded-lg border transition-all duration-300 cursor-pointer flex flex-col justify-between relative">
@@ -38,7 +36,7 @@
                 </div>
             </div>
 
-            <!-- Paket Full Service -->
+       
             <div @click="selectedPackage = 'full'" 
                  :class="selectedPackage === 'full' ? 'bg-gray-900 text-white shadow-lg scale-105 border-gray-900' : 'bg-white text-gray-800 border-gray-200 hover:border-gray-400'"
                  class="p-6 rounded-lg border transition-all duration-300 cursor-pointer flex flex-col justify-between relative">
@@ -58,7 +56,7 @@
                 </div>
             </div>
 
-            <!-- Paket Custom -->
+      
             <div @click="selectedPackage = 'custom'" 
                  :class="selectedPackage === 'custom' ? 'bg-gray-900 text-white shadow-lg scale-105 border-gray-900' : 'bg-white text-gray-800 border-gray-200 hover:border-gray-400'"
                  class="p-6 rounded-lg border transition-all duration-300 cursor-pointer flex flex-col justify-between relative">
@@ -80,11 +78,11 @@
         </div>
     </div>
 
-    <!-- BAGIAN TAHAPAN / ALUR KERJA -->
+
     <div class="mb-12">
         <h2 class="text-2xl font-bold text-gray-900 text-center mb-8">Tahapan Kerja Sama</h2>
         <div class="space-y-6 max-w-3xl mx-auto">
-            <!-- Tahap 1 -->
+          
             <div class="flex gap-6 items-start bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
                 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center font-bold text-lg">
                     01
@@ -97,7 +95,7 @@
                 </div>
             </div>
 
-            <!-- Tahap 2 -->
+           
             <div class="flex gap-6 items-start bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
                 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center font-bold text-lg">
                     02
@@ -110,7 +108,7 @@
                 </div>
             </div>
 
-            <!-- Tahap 3 -->
+           
             <div class="flex gap-6 items-start bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
                 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center font-bold text-lg">
                     03
@@ -123,7 +121,7 @@
                 </div>
             </div>
 
-            <!-- Tahap 4 -->
+           
             <div class="flex gap-6 items-start bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
                 <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center font-bold text-lg">
                     04
@@ -138,7 +136,7 @@
         </div>
     </div>
 
-    <!-- Tombol Aksi Bawah -->
+
     <div class="text-center">
         <a href="/" class="inline-block bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-md font-medium hover:bg-gray-100 transition text-sm">
             &larr; Kembali ke Beranda
