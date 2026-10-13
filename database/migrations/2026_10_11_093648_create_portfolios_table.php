@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('portfolios', function (Blueprint $table) {
             $table->id();
-            $table->string('judul');      // Kolom 1
-            $table->string('kategori');   // Kolom 2 (Contoh: Photography / Desain)
-            $table->text('deskripsi');    // Kolom 3
-            $table->string('klien');      // Kolom 4
-            $table->string('tahun');      // Kolom 5
-            $table->string('gambar');     // Kolom 6 (URL atau nama file gambar)
+            $table->string('judul');      
+            $table->string('kategori');   
+            $table->text('deskripsi');    
+            $table->string('klien');      
+            $table->string('tahun');      
+            $table->string('gambar');     
             $table->text('galeri')->nullable();
             $table->timestamps();
         });
