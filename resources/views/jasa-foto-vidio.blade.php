@@ -75,15 +75,23 @@
         <div>
             <h2 class="text-2xl font-bold text-gray-900 mb-6">4. Videografi (Reels, Dokumentasi, Stopmotion dan Cinematic)</h2>
             
-            <div class="rounded-xl overflow-hidden shadow-sm bg-black mb-6 aspect-video w-full">
-                <iframe class="w-full h-full" src="https://www.youtube.com/embed/4CuKz0WDihQ" title="Videografi Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <!-- Video Interaktif dengan Fallback Gambar Lokal -->
+            <div class="rounded-xl overflow-hidden shadow-sm bg-black mb-6 aspect-video w-full group cursor-pointer relative" onclick="this.innerHTML='<iframe class=\'w-full h-full\' src=\'https://www.youtube.com/embed/4CuKz0WDihQ?autoplay=1\' title=\'Videografi Showcase\' frameborder=\'0\' allow=\'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\' allowfullscreen></iframe>'">
+                
+                <img src="https://img.youtube.com/vi/4CuKz0WDihQ/hqdefault.jpg" 
+                     onerror="this.onerror=null; this.src='{{ asset('images/video-offline.jpg') }}';" 
+                     alt="Videografi Preview" 
+                     class="w-full h-full object-cover">
+                
+                <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition">
+                    <span class="bg-red-600 text-white p-4 rounded-full shadow-lg transform group-hover:scale-110 transition">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                </div>
             </div>
 
             <p class="text-base text-gray-700 leading-relaxed">
                 Produksi video kreatif dan komprehensif mencakup pembuatan Reels Instagram yang tren, video dokumentasi acara perusahaan, stopmotion interaktif yang unik, hingga video bernuansa cinematic beresolusi tinggi. Kami siap membantu menyampaikan cerita dan pesan brand Anda secara visual melalui karya video yang dinamis dan berkesan.
             </p>
         </div>
-
-    </div>
-</div>
 @endsection
