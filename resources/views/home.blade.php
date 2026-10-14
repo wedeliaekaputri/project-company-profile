@@ -3,19 +3,38 @@
 @section('content')
 <div class="max-w-5xl mx-auto px-6 py-12">
 
-    <div class="text-center max-w-3xl mx-auto mb-16">
-        <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl mb-6">
-            Profesional Photography & Design Studio di Jakarta
-        </h1>
-        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-            Selamat datang di <span class="font-semibold text-gray-900">jasafotojakarta.com</span>. Kami menyediakan layanan dokumentasi fotografi komersial, makanan, interior, hingga desain grafis kreatif untuk meningkatkan kualitas visual brand dan bisnis Anda.
-        </p>
-        <div class="flex justify-center gap-4">
-            <a href="/alur-kerja" class="bg-gray-900 text-white px-6 py-3 rounded-md font-medium hover:bg-gray-800 transition">Lihat Jasa Kami</a>
-            <a href="/portofolio" class="bg-white border border-gray-300 text-gray-700 px-6 py-3 rounded-md font-medium hover:bg-gray-100 transition">Jelajahi Portofolio</a>
+   
+    <div class="relative bg-gradient-to-b from-slate-50 to-white py-12 px-4 sm:px-6 lg:px-8 mb-16 rounded-2xl">
+        <div class="max-w-3xl mx-auto text-center">
+            
+           
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mb-6">
+                ✨ Professional Photography & Design Agency
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6 text-center">
+            Solusi Visual Terbaik untuk <br>
+            <span class="text-blue-600">Brand & Bisnis Anda</span>
+            </h1>
+          
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Selamat datang di <strong class="text-slate-800">jasafotojakarta.com</strong>. Kami menyediakan layanan dokumentasi fotografi komersial, makanan, interior, hingga desain grafis kreatif untuk meningkatkan kualitas visual bisnis Anda.
+            </p>
+
+       
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="/alur-kerja" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 text-white font-medium shadow-lg hover:bg-slate-800 transition-all duration-200 transform hover:-translate-y-0.5">
+                    Lihat Jasa Kami
+                </a>
+                <a href="/portofolio" class="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition-all duration-200">
+                    Jelajahi Portofolio
+                </a>
+            </div>
+
         </div>
     </div>
 
+  
     <div class="max-w-4xl mx-auto mb-16">
         <h2 class="text-2xl font-bold text-gray-900 text-center mb-6">Galeri Unggulan</h2>
         
@@ -59,6 +78,7 @@
             </div>
         </div>
     </div>
+
 
     <div class="pt-8 border-t border-gray-200">
         <div class="text-center max-w-2xl mx-auto mb-10">
@@ -146,6 +166,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 </div>
 @endsection
