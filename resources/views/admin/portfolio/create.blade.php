@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Portfolio - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+        }
+        .admin-topbar {
+            background-color: #2563eb;
+            min-height: 60px;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #1d4ed8;
+        }
+        .admin-wrapper {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+        .admin-sidebar {
+            width: 220px;
+            background-color: #1e293b;
+            color: #ffffff;
+            flex-shrink: 0;
+            padding: 20px 0;
+        }
+        .admin-sidebar-title {
+            font-weight: 700;
+            font-size: 16px;
+            padding: 0 20px 14px 20px;
+            color: #ffffff;
+        }
+        .admin-nav-link {
+            display: block;
+            padding: 10px 20px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+        }
+        .admin-nav-link:hover,
+        .admin-nav-link.active {
+            background-color: rgba(37, 99, 235, 0.25);
+            border-left: 3px solid #3b82f6;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .admin-content {
+            flex-grow: 1;
+            background-color: #ffffff;
+            padding: 28px 32px;
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-3">
+            <a href="{{ url('/') }}" class="d-flex align-items-center gap-2 text-white text-decoration-none fw-bold">
+                <img src="{{ asset('images/logo.png') }}" alt="Jasa Foto Jakarta" style="height: 36px; width: auto; background: #ffffff; padding: 3px;">
+                <span>JASAFOTOJAKARTA.COM</span>
+            </a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <a href="{{ route('admin.dashboard') }}" class="text-white fw-semibold text-decoration-none">Dashboard</a>
+            <a href="{{ url('/') }}" class="text-white fw-semibold text-decoration-none">Logout</a>
+        </div>
+    </header>
+
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-title">Admin Menu</div>
+            <a href="{{ route('admin.dashboard') }}" class="admin-nav-link">
+                Dashboard
+            </a>
+            <a href="{{ route('admin.projects.index') }}" class="admin-nav-link active">
+                Data Portfolio
+            </a>
+        </aside>
+
+        <main class="admin-content">
+            <h1 class="fw-bold mb-4" style="font-size: 30px; color: #1f2937;">Tambah Portfolio</h1>
+
+            @if ($errors->any())
+                <div class="alert alert-danger rounded-0">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form action="{{ route('admin.projects.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Judul Portfolio</label>
+                        <input type="text" name="judul" value="{{ old('judul') }}" class="form-control rounded-0" placeholder="Masukkan judul portfolio" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Kategori</label>
+                        <select name="kategori" class="form-select rounded-0" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="Photography" {{ old('kategori') == 'Photography' ? 'selected' : '' }}>Photography</option>
+                            <option value="Videography" {{ old('kategori') == 'Videography' ? 'selected' : '' }}>Videography</option>
+                            <option value="Design" {{ old('kategori') == 'Design' ? 'selected' : '' }}>Design</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Status</label>
+                        <select name="status" class="form-select rounded-0">
+                            <option value="Active" {{ old('status') == 'Active' ? 'selected' : '' }}>Active</option>
+                            <option value="Archived" {{ old('status') == 'Archived' ? 'selected' : '' }}>Archived</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Image</label>
+                        <input type="file" name="gambar" class="form-control rounded-0" accept="image/*" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Nama Klien (Opsional)</label>
+                        <input type="text" name="klien" value="{{ old('klien') }}" class="form-control rounded-0" placeholder="Contoh: Kopi Kenangan / Brand XYZ">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tahun</label>
+                        <input type="text" name="tahun" value="{{ old('tahun', date('Y')) }}" class="form-control rounded-0" placeholder="2026">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea name="deskripsi" rows="4" class="form-control rounded-0" placeholder="Tuliskan deskripsi singkat proyek..." required>{{ old('deskripsi') }}</textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary rounded-0 px-4" style="background-color: #2563eb; border-color: #2563eb;">
+                        Simpan
+                    </button>
+                    <a href="{{ route('admin.projects.index') }}" class="btn btn-danger rounded-0 px-4">
+                        Batal
+                    </a>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

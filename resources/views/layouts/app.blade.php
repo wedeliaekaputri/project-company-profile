@@ -21,6 +21,7 @@
                 <a href="/jasa-foto-video" class="hover:text-gray-500 transition">Jasa Foto & Video</a>
                 <a href="/jasa-desain" class="hover:text-gray-500 transition">Jasa Desain</a>
                 <a href="/portofolio" class="hover:text-gray-500 transition">Portofolio</a>
+                <a href="/admin" class="hover:text-gray-500 transition">Admin</a>
             </nav>
         </div>
     </header>
