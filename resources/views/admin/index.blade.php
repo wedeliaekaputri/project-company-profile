@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
+    <title>Admin Dashboard - Jasa Foto Jakarta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
             background-color: #f8fafc;
             margin: 0;
+            color: #1f2937;
         }
         .admin-topbar {
             background-color: #2563eb;
@@ -35,6 +36,7 @@
             font-size: 16px;
             padding: 0 20px 14px 20px;
             color: #ffffff;
+            letter-spacing: 0.2px;
         }
         .admin-nav-link {
             display: block;
@@ -43,6 +45,7 @@
             text-decoration: none;
             font-size: 14px;
             border-left: 3px solid transparent;
+            transition: all 0.15s ease;
         }
         .admin-nav-link:hover,
         .admin-nav-link.active {
@@ -53,8 +56,63 @@
         }
         .admin-content {
             flex-grow: 1;
-            background-color: #ffffff;
+            background-color: #f8fafc;
             padding: 28px 32px;
+        }
+        .dash-panel {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 24px 28px;
+        }
+        .stat-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            padding: 22px 24px;
+            height: 100%;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .stat-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+        }
+        .stat-box.accent-indigo {
+            border-left-color: #4f46e5;
+        }
+        .stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #0f172a;
+            margin: 8px 0 6px 0;
+        }
+        .stat-sub {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+        .stat-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .stat-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        .btn,
+        .alert,
+        .dropdown-menu,
+        .badge {
+            border-radius: 0 !important;
         }
     </style>
 </head>
@@ -76,7 +134,7 @@
                         aria-expanded="false">
                     Administrator
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end rounded-0 shadow">
+                <ul class="dropdown-menu dropdown-menu-end shadow">
                     <li>
                         <span class="dropdown-item-text small text-muted">
                             {{ Auth::user()->email ?? 'admin@example.com' }}
@@ -106,13 +164,77 @@
 
         <main class="admin-content">
             @if (session('success'))
-                <div class="alert alert-success rounded-0">
+                <div class="alert alert-success mb-4">
                     {{ session('success') }}
                 </div>
             @endif
 
-            <h1 class="fw-bold mb-2" style="font-size: 32px; color: #1f2937;">Admin Dashboard</h1>
-            <p class="text-muted mb-4" style="font-size: 15px;">Welcome to the admin dashboard!</p>
+            @php
+                $totalPortfolio = $totalPortfolio ?? (\App\Models\Portfolio::count() ?? 0);
+                $totalUsers = $totalUsers ?? (\App\Models\User::count() ?? 0);
+            @endphp
+
+            <div class="dash-panel mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                    <div>
+                        <span class="badge bg-primary mb-2">SISTEM ADMINISTRASI</span>
+                        <h1 class="fw-bold mb-1" style="font-size: 30px; color: #0f172a;">Admin Dashboard</h1>
+                        <p class="text-muted mb-0" style="font-size: 14.5px;">
+                            Selamat datang kembali, <strong>{{ Auth::user()->name ?? 'Administrator' }}</strong>. Kelola konten portofolio dan data pengguna dari satu tempat.
+                        </p>
+                    </div>
+                    <div class="text-md-end small text-muted">
+                        <div>Status Database</div>
+                        <div class="fw-semibold text-success">Terhubung &amp; Aktif</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="stat-box">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="stat-label">Total Data Portfolio</span>
+                            <span class="badge bg-light text-primary border">Karya &amp; Proyek</span>
+                        </div>
+                        <div class="stat-number">{{ $totalPortfolio }}</div>
+                        <div class="stat-sub">Total item portofolio yang tersimpan di sistem</div>
+                        <a href="{{ route('admin.projects.index') }}" class="stat-link">
+                            Kelola Data Portfolio &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="stat-box accent-indigo">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="stat-label">Total Data Users</span>
+                            <span class="badge bg-light text-dark border">Akun Terdaftar</span>
+                        </div>
+                        <div class="stat-number">{{ $totalUsers }}</div>
+                        <div class="stat-sub">Total akun pengguna &amp; administrator aktif</div>
+                        <a href="{{ url('/admin/users') }}" class="stat-link">
+                            Kelola Data Users &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-panel">
+                <div class="fw-bold mb-1" style="font-size: 16px; color: #0f172a;">Aksi Cepat</div>
+                <p class="text-muted small mb-3">Pintasan untuk menambah data baru, mengunduh laporan PDF, atau mengatur akun pengguna.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('admin.projects.create') }}" class="btn btn-primary fw-semibold px-3 py-2" style="background-color: #2563eb; border-color: #2563eb;">
+                        + Tambah Portfolio
+                    </a>
+                    <a href="{{ route('admin.projects.exportPdf') }}" class="btn btn-danger fw-semibold px-3 py-2">
+                        Cetak PDF Portfolio
+                    </a>
+                    <a href="{{ url('/admin/users') }}" class="btn btn-dark fw-semibold px-3 py-2">
+                        Kelola Users
+                    </a>
+                </div>
+            </div>
         </main>
     </div>
 

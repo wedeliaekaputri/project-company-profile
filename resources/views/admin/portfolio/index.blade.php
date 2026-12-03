@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Portfolio - Jasa Foto Jakarta</title>
+    <title>Data Portofolio - Jasa Foto Jakarta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <style>
@@ -118,13 +118,13 @@
                 Dashboard
             </a>
             <a href="{{ route('admin.projects.index') }}" class="admin-nav-link {{ request()->is('admin/projects*') ? 'active' : '' }}">
-                Data Portfolio
+                Data Portofolio
             </a>
             <a href="{{ route('admin.users.index') }}" class="admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
                 Data Users
             </a>
         </aside>
-
+        
         <main class="admin-content">
             @if (session('success'))
                 <div class="alert alert-success">
@@ -133,7 +133,7 @@
             @endif
 
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <h1 class="fw-bold mb-0" style="font-size: 28px; color: #1f2937;">Data Portfolio</h1>
+                <h1 class="fw-bold mb-0" style="font-size: 28px; color: #1f2937;">Data Portofolio</h1>
                 <div class="d-flex gap-2">
                     <a href="{{ route('admin.projects.create') }}" class="btn btn-primary fw-semibold" style="background-color: #2563eb; border-color: #2563eb;">
                         Tambah Portfolio

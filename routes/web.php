@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\AdminServiceController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\PortfolioController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,8 @@ Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admi
 
 Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('/', [AdminProjectController::class, 'dashboard'])->name('admin.dashboard');
+
+    // CRUD Portfolio
     Route::get('/projects', [AdminProjectController::class, 'index'])->name('admin.projects.index');
     Route::get('/projects/create', [AdminProjectController::class, 'create'])->name('admin.projects.create');
     Route::post('/projects', [AdminProjectController::class, 'store'])->name('admin.projects.store');
@@ -31,10 +34,21 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::delete('/projects/{id}', [AdminProjectController::class, 'destroy'])->name('admin.projects.destroy');
     Route::get('/projects/export-pdf', [AdminProjectController::class, 'exportPdf'])->name('admin.projects.exportPdf');
 
+    // CRUD Jasa Foto & Video / Jasa Desain
+    Route::get('/services/{type}', [AdminServiceController::class, 'index'])->name('admin.services.index');
+    Route::get('/services/{type}/create', [AdminServiceController::class, 'create'])->name('admin.services.create');
+    Route::post('/services/{type}', [AdminServiceController::class, 'store'])->name('admin.services.store');
+    Route::get('/services/{type}/{id}/edit', [AdminServiceController::class, 'edit'])->name('admin.services.edit');
+    Route::put('/services/{type}/{id}', [AdminServiceController::class, 'update'])->name('admin.services.update');
+    Route::delete('/services/{type}/{id}', [AdminServiceController::class, 'destroy'])->name('admin.services.destroy');
+
+    // Data Users (AJAX + Sanctum Token)
     Route::get('/users', function () {
-        $user = auth()->user();
+        $user = request()->user();
         $token = $user ? $user->createToken('admin-web-session')->plainTextToken : '';
 
-        return view('admin.users.index', compact('token'));
+        return view('admin.users.index', [
+            'token' => $token,
+        ]);
     })->name('admin.users.index');
 });
