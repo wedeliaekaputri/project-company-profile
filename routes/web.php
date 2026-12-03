@@ -21,7 +21,6 @@ Route::get('/admin/login', [AdminAuthController::class, 'showLoginForm'])->name(
 Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
-// Seluruh route admin dilindungi middleware auth
 Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('/', [AdminProjectController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/projects', [AdminProjectController::class, 'index'])->name('admin.projects.index');
@@ -31,4 +30,11 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::put('/projects/{id}', [AdminProjectController::class, 'update'])->name('admin.projects.update');
     Route::delete('/projects/{id}', [AdminProjectController::class, 'destroy'])->name('admin.projects.destroy');
     Route::get('/projects/export-pdf', [AdminProjectController::class, 'exportPdf'])->name('admin.projects.exportPdf');
+
+    Route::get('/users', function () {
+        $user = auth()->user();
+        $token = $user ? $user->createToken('admin-web-session')->plainTextToken : '';
+
+        return view('admin.users.index', compact('token'));
+    })->name('admin.users.index');
 });

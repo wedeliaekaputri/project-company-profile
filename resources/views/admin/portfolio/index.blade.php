@@ -120,6 +120,9 @@
             <a href="{{ route('admin.projects.index') }}" class="admin-nav-link {{ request()->is('admin/projects*') ? 'active' : '' }}">
                 Data Portfolio
             </a>
+            <a href="{{ route('admin.users.index') }}" class="admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
+                Data Users
+            </a>
         </aside>
 
         <main class="admin-content">
@@ -158,22 +161,41 @@
                     </thead>
                     <tbody>
                         @foreach ($projects ?? [] as $index => $project)
+                            @php
+                                $judul = $project->judul ?? $project->title ?? '-';
+                                $kategori = $project->kategori ?? $project->category ?? '-';
+                                $klien = $project->klien ?? $project->client ?? '-';
+                                $tahun = $project->tahun ?? $project->year ?? '-';
+                                $deskripsi = $project->deskripsi ?? $project->description ?? '-';
+                                $status = $project->status ?? 'Active';
+                                $rawGambar = $project->gambar ?? $project->image ?? null;
+
+                                if ($rawGambar) {
+                                    $gambarUrl = \Illuminate\Support\Str::startsWith($rawGambar, ['http://', 'https://'])
+                                        ? $rawGambar
+                                        : (\Illuminate\Support\Str::startsWith($rawGambar, ['images/', 'storage/'])
+                                            ? asset($rawGambar)
+                                            : asset('storage/' . ltrim($rawGambar, '/')));
+                                } else {
+                                    $gambarUrl = null;
+                                }
+                            @endphp
                             <tr>
                                 <td>{{ $index + 1 }}</td>
                                 <td>
-                                    @if (!empty($project->image))
-                                        <img src="{{ asset('storage/' . $project->image) }}" alt="{{ $project->title }}" class="portfolio-thumb">
+                                    @if ($gambarUrl)
+                                        <img src="{{ $gambarUrl }}" alt="{{ $judul }}" class="portfolio-thumb">
                                     @else
                                         <span class="text-muted small">-</span>
                                     @endif
                                 </td>
-                                <td class="fw-semibold">{{ $project->title }}</td>
-                                <td>{{ $project->category ?? '-' }}</td>
-                                <td>{{ $project->client ?? '-' }}</td>
-                                <td>{{ $project->year ?? '-' }}</td>
-                                <td style="max-width: 320px;">{{ $project->description }}</td>
+                                <td class="fw-semibold">{{ $judul }}</td>
+                                <td>{{ $kategori }}</td>
+                                <td>{{ $klien }}</td>
+                                <td>{{ $tahun }}</td>
+                                <td style="max-width: 320px;">{{ $deskripsi }}</td>
                                 <td>
-                                    @if (($project->status ?? 'Active') === 'Active')
+                                    @if ($status === 'Active')
                                         <span class="badge bg-primary">Active</span>
                                     @else
                                         <span class="badge bg-secondary">Archived</span>

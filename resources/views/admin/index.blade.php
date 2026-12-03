@@ -99,8 +99,9 @@
     <div class="admin-wrapper">
         <aside class="admin-sidebar">
             <div class="admin-sidebar-title">Admin Menu</div>
-            <a href="{{ route('admin.dashboard') }}" class="admin-nav-link active">Dashboard</a>
-            <a href="{{ route('admin.projects.index') }}" class="admin-nav-link">Data Portfolio</a>
+            <a href="{{ route('admin.dashboard') }}" class="admin-nav-link {{ request()->is('admin') ? 'active' : '' }}">Dashboard</a>
+            <a href="{{ route('admin.projects.index') }}" class="admin-nav-link {{ request()->is('admin/projects*') ? 'active' : '' }}">Data Portfolio</a>
+            <a href="{{ url('/admin/users') }}" class="admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">Data Users</a>
         </aside>
 
         <main class="admin-content">
