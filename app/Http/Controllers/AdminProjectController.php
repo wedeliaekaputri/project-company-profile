@@ -194,6 +194,9 @@ class AdminProjectController extends Controller
 
     public function exportPdf()
     {
+        ini_set('memory_limit', '512M');
+        set_time_limit(120);
+
         $projects = Portfolio::orderBy('id', 'asc')->get();
 
         $pdf = Pdf::loadView('admin.portfolio.pdf', compact('projects'))

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Testimoni - Jasa Foto Jakarta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <style>
         body {
             background-color: #f8fafc;
@@ -119,18 +120,23 @@
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
 
-            <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                 <div>
                     <h1 class="fw-bold mb-1" style="font-size: 28px;">Data Testimoni</h1>
                     <p class="text-muted mb-0">Kelola ulasan dan testimoni klien.</p>
                 </div>
-                <a href="{{ route('admin.testimonials.create') }}" class="btn btn-primary fw-semibold" style="background-color: #2563eb; border-color: #2563eb;">
-                    + Tambah Testimoni
-                </a>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('admin.testimonials.create') }}" class="btn btn-primary fw-semibold" style="background-color: #2563eb; border-color: #2563eb;">
+                        Tambah Testimoni
+                    </a>
+                    <a href="{{ route('admin.testimonials.exportPdf') }}" target="_blank" class="btn btn-danger fw-semibold">
+                        Cetak PDF
+                    </a>
+                </div>
             </div>
 
             <div class="table-responsive">
-                <table class="table table-bordered align-middle">
+                <table id="testimonialsTable" class="table table-bordered table-hover align-middle w-100">
                     <thead class="table-light">
                         <tr>
                             <th width="50">#</th>
@@ -171,6 +177,14 @@
         </main>
     </div>
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#testimonialsTable').DataTable();
+        });
+    </script>
 </body>
 </html>

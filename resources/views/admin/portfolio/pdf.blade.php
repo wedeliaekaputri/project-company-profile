@@ -44,6 +44,13 @@
         tr:nth-child(even) {
             background-color: #f8fafc;
         }
+        .portfolio-thumb {
+            width: 72px;
+            height: 48px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #e2e8f0;
+        }
         .badge-active {
             color: #1d4ed8;
             font-weight: bold;
@@ -70,6 +77,7 @@
         <thead>
             <tr>
                 <th style="width: 35px;">No</th>
+                <th style="width: 82px;">Gambar</th>
                 <th>Judul</th>
                 <th>Kategori</th>
                 <th>Klien</th>
@@ -82,9 +90,31 @@
             @forelse($projects as $i => $item)
                 @php
                     $st = $item->status ?? 'Active';
+                    $rawImg = $item->gambar ?? $item->image ?? null;
+                    $resolvedPath = null;
+
+                    if ($rawImg) {
+                        if (str_starts_with($rawImg, 'http://') || str_starts_with($rawImg, 'https://')) {
+                            $resolvedPath = $rawImg;
+                        } else {
+                            $cleanPath = ltrim(preg_replace('/^(public\/|storage\/)/', '', $rawImg), '/');
+                            if (file_exists(public_path($cleanPath))) {
+                                $resolvedPath = public_path($cleanPath);
+                            } elseif (file_exists(public_path('storage/' . $cleanPath))) {
+                                $resolvedPath = public_path('storage/' . $cleanPath);
+                            }
+                        }
+                    }
                 @endphp
                 <tr>
                     <td>{{ $i + 1 }}</td>
+                    <td>
+                        @if ($resolvedPath)
+                            <img src="{{ $resolvedPath }}" alt="{{ $item->judul ?? $item->title ?? 'Gambar Portfolio' }}" class="portfolio-thumb">
+                        @else
+                            <span style="color: #64748b; font-size: 10px;">-</span>
+                        @endif
+                    </td>
                     <td>{{ $item->judul ?? $item->title ?? '-' }}</td>
                     <td>{{ $item->kategori ?? $item->category ?? '-' }}</td>
                     <td>{{ $item->klien ?? '-' }}</td>
@@ -98,7 +128,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" style="text-align: center;">Belum ada data portfolio.</td>
+                    <td colspan="8" style="text-align: center;">Belum ada data portfolio.</td>
                 </tr>
             @endforelse
         </tbody>

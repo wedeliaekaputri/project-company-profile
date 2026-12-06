@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Testimonial;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class AdminTestimonialController extends Controller
@@ -10,6 +11,7 @@ class AdminTestimonialController extends Controller
     public function index()
     {
         $testimonials = Testimonial::latest()->get();
+
         return view('admin.testimonials.index', compact('testimonials'));
     }
 
@@ -21,16 +23,16 @@ class AdminTestimonialController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'client_name' => ['required', 'string', 'max:120'],
-            'company' => ['nullable', 'string', 'max:120'],
-            'message' => ['required', 'string', 'min:5'],
-            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'client_name' => 'required|string|max:255',
+            'company'     => 'nullable|string|max:255',
+            'message'     => 'required|string',
+            'rating'      => 'required|integer|min:1|max:5',
         ]);
 
         Testimonial::create($validated);
 
         return redirect()->route('admin.testimonials.index')
-            ->with('success', 'Data testimoni berhasil ditambahkan.');
+            ->with('success', 'Data testimoni berhasil ditambahkan!');
     }
 
     public function edit(Testimonial $testimonial)
@@ -41,16 +43,16 @@ class AdminTestimonialController extends Controller
     public function update(Request $request, Testimonial $testimonial)
     {
         $validated = $request->validate([
-            'client_name' => ['required', 'string', 'max:120'],
-            'company' => ['nullable', 'string', 'max:120'],
-            'message' => ['required', 'string', 'min:5'],
-            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'client_name' => 'required|string|max:255',
+            'company'     => 'nullable|string|max:255',
+            'message'     => 'required|string',
+            'rating'      => 'required|integer|min:1|max:5',
         ]);
 
         $testimonial->update($validated);
 
         return redirect()->route('admin.testimonials.index')
-            ->with('success', 'Data testimoni berhasil diperbarui.');
+            ->with('success', 'Data testimoni berhasil diperbarui!');
     }
 
     public function destroy(Testimonial $testimonial)
@@ -58,6 +60,16 @@ class AdminTestimonialController extends Controller
         $testimonial->delete();
 
         return redirect()->route('admin.testimonials.index')
-            ->with('success', 'Data testimoni berhasil dihapus.');
+            ->with('success', 'Data testimoni berhasil dihapus!');
+    }
+
+    public function exportPdf()
+    {
+        $testimonials = Testimonial::orderBy('id', 'asc')->get();
+
+        $pdf = Pdf::loadView('admin.testimonials.pdf', compact('testimonials'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream('laporan-data-testimoni.pdf');
     }
 }

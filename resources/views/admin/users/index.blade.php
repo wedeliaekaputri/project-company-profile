@@ -131,6 +131,9 @@
                     <button type="button" class="btn btn-primary fw-semibold" style="background-color: #2563eb; border-color: #2563eb;" onclick="openAddModal()">
                         Tambah User
                     </button>
+                    <a href="{{ route('admin.users.exportPdf') }}" target="_blank" class="btn btn-danger fw-semibold">
+                        Cetak PDF
+                    </a>
                 </div>
             </div>
 
