@@ -114,11 +114,12 @@
                 Dashboard
             </a>
             <a href="{{ route('admin.projects.index') }}" class="admin-nav-link {{ request()->is('admin/projects*') ? 'active' : '' }}">
-                Data Portfolio
+                Data Portofolio
             </a>
             <a href="{{ route('admin.users.index') }}" class="admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
                 Data Users
             </a>
+            <a href="{{ route('admin.testimonials.index') }}" class="admin-nav-link {{ request()->is('admin/testimonials*') ? 'active' : '' }}">Data Testimoni</a>
         </aside>
 
         <main class="admin-content">

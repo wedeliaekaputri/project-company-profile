@@ -79,6 +79,9 @@
         .stat-box.accent-indigo {
             border-left-color: #4f46e5;
         }
+        .stat-box.accent-amber {
+            border-left-color: #ea580c;
+        }
         .stat-label {
             font-size: 12px;
             font-weight: 700;
@@ -125,6 +128,7 @@
             </a>
         </div>
         <div class="d-flex align-items-center gap-4">
+            <a href="{{ url('/') }}" class="text-white fw-semibold text-decoration-none">Lihat Website</a>
             <a href="{{ route('admin.dashboard') }}" class="text-white fw-semibold text-decoration-none">Dashboard</a>
 
             <div class="dropdown">
@@ -144,7 +148,7 @@
                     <li>
                         <form method="POST" action="{{ route('admin.logout') }}" class="m-0">
                             @csrf
-                            <button type="submit" class="dropdown-item text-danger fw-semibold">
+                            <button type="submit" class="dropdown-item fw-semibold" style="color: #111827;">
                                 Logout
                             </button>
                         </form>
@@ -158,8 +162,9 @@
         <aside class="admin-sidebar">
             <div class="admin-sidebar-title">Admin Menu</div>
             <a href="{{ route('admin.dashboard') }}" class="admin-nav-link {{ request()->is('admin') ? 'active' : '' }}">Dashboard</a>
-            <a href="{{ route('admin.projects.index') }}" class="admin-nav-link {{ request()->is('admin/projects*') ? 'active' : '' }}">Data Portfolio</a>
+            <a href="{{ route('admin.projects.index') }}" class="admin-nav-link {{ request()->is('admin/projects*') ? 'active' : '' }}">Data Portofolio</a>
             <a href="{{ url('/admin/users') }}" class="admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">Data Users</a>
+            <a href="{{ route('admin.testimonials.index') }}" class="admin-nav-link {{ request()->is('admin/testimonials*') ? 'active' : '' }}">Data Testimoni</a>
         </aside>
 
         <main class="admin-content">
@@ -172,6 +177,7 @@
             @php
                 $totalPortfolio = $totalPortfolio ?? (\App\Models\Portfolio::count() ?? 0);
                 $totalUsers = $totalUsers ?? (\App\Models\User::count() ?? 0);
+                $totalTestimonials = $totalTestimonials ?? (\App\Models\Testimonial::count() ?? 0);
             @endphp
 
             <div class="dash-panel mb-4">
@@ -180,7 +186,7 @@
                         <span class="badge bg-primary mb-2">SISTEM ADMINISTRASI</span>
                         <h1 class="fw-bold mb-1" style="font-size: 30px; color: #0f172a;">Admin Dashboard</h1>
                         <p class="text-muted mb-0" style="font-size: 14.5px;">
-                            Selamat datang kembali, <strong>{{ Auth::user()->name ?? 'Administrator' }}</strong>. Kelola konten portofolio dan data pengguna dari satu tempat.
+                            Selamat datang kembali, <strong>{{ Auth::user()->name ?? 'Administrator' }}</strong>. Kelola konten portofolio, testimoni klien, dan data pengguna dari satu tempat.
                         </p>
                     </div>
                     <div class="text-md-end small text-muted">
@@ -191,21 +197,21 @@
             </div>
 
             <div class="row g-4 mb-4">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="stat-box">
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="stat-label">Total Data Portfolio</span>
+                            <span class="stat-label">Total Data Portofolio</span>
                             <span class="badge bg-light text-primary border">Karya &amp; Proyek</span>
                         </div>
                         <div class="stat-number">{{ $totalPortfolio }}</div>
                         <div class="stat-sub">Total item portofolio yang tersimpan di sistem</div>
                         <a href="{{ route('admin.projects.index') }}" class="stat-link">
-                            Kelola Data Portfolio &rarr;
+                            Kelola Data Portofolio &rarr;
                         </a>
                     </div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="stat-box accent-indigo">
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="stat-label">Total Data Users</span>
@@ -218,17 +224,34 @@
                         </a>
                     </div>
                 </div>
+
+                <div class="col-md-4">
+                    <div class="stat-box accent-amber">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="stat-label">Total Data Testimoni</span>
+                            <span class="badge bg-light text-dark border">Ulasan Klien</span>
+                        </div>
+                        <div class="stat-number">{{ $totalTestimonials }}</div>
+                        <div class="stat-sub">Total testimoni klien yang tampil &amp; tersimpan</div>
+                        <a href="{{ route('admin.testimonials.index') }}" class="stat-link">
+                            Kelola Data Testimoni &rarr;
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <div class="dash-panel">
                 <div class="fw-bold mb-1" style="font-size: 16px; color: #0f172a;">Aksi Cepat</div>
-                <p class="text-muted small mb-3">Pintasan untuk menambah data baru, mengunduh laporan PDF, atau mengatur akun pengguna.</p>
+                <p class="text-muted small mb-3">Pintasan untuk menambah data baru, mengunduh laporan PDF, atau mengatur data sistem.</p>
                 <div class="d-flex flex-wrap gap-2">
                     <a href="{{ route('admin.projects.create') }}" class="btn btn-primary fw-semibold px-3 py-2" style="background-color: #2563eb; border-color: #2563eb;">
-                        + Tambah Portfolio
+                        + Tambah Portofolio
+                    </a>
+                    <a href="{{ route('admin.testimonials.create') }}" class="btn btn-primary fw-semibold px-3 py-2" style="background-color: #ea580c; border-color: #ea580c;">
+                        + Tambah Testimoni
                     </a>
                     <a href="{{ route('admin.projects.exportPdf') }}" class="btn btn-danger fw-semibold px-3 py-2">
-                        Cetak PDF Portfolio
+                        Cetak PDF Portofolio
                     </a>
                     <a href="{{ url('/admin/users') }}" class="btn btn-dark fw-semibold px-3 py-2">
                         Kelola Users

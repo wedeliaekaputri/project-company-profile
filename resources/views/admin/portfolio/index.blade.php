@@ -123,6 +123,7 @@
             <a href="{{ route('admin.users.index') }}" class="admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
                 Data Users
             </a>
+            <a href="{{ route('admin.testimonials.index') }}" class="admin-nav-link {{ request()->is('admin/testimonials*') ? 'active' : '' }}">Data Testimoni</a>
         </aside>
         
         <main class="admin-content">
@@ -136,7 +137,7 @@
                 <h1 class="fw-bold mb-0" style="font-size: 28px; color: #1f2937;">Data Portofolio</h1>
                 <div class="d-flex gap-2">
                     <a href="{{ route('admin.projects.create') }}" class="btn btn-primary fw-semibold" style="background-color: #2563eb; border-color: #2563eb;">
-                        Tambah Portfolio
+                        Tambah Portofolio
                     </a>
                     <a href="{{ route('admin.projects.exportPdf') }}" class="btn btn-danger fw-semibold">
                         Cetak PDF

@@ -10,7 +10,8 @@
 
     <style>
         body {
-            background-image: url('{{ asset("images/hero-bg.jpg") }}');
+            background-color: #0f172a;
+            background-image: url('{{ asset("images/login-bg.jpg") }}');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -23,11 +24,8 @@
         body::before {
             content: "";
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(15, 23, 42, 0.55);
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.45);
             z-index: 0;
         }
 

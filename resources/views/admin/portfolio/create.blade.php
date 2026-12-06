@@ -79,7 +79,7 @@
                 Dashboard
             </a>
             <a href="{{ route('admin.projects.index') }}" class="admin-nav-link active">
-                Data Portfolio
+                Data Portofolio
             </a>
         </aside>
 

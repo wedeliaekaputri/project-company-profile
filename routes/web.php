@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\AdminServiceController;
+use App\Http\Controllers\AdminTestimonialController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\PortfolioController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,9 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::put('/projects/{id}', [AdminProjectController::class, 'update'])->name('admin.projects.update');
     Route::delete('/projects/{id}', [AdminProjectController::class, 'destroy'])->name('admin.projects.destroy');
     Route::get('/projects/export-pdf', [AdminProjectController::class, 'exportPdf'])->name('admin.projects.exportPdf');
+
+    // CRUD Testimoni
+    Route::resource('testimonials', AdminTestimonialController::class)->names('admin.testimonials');
 
     // CRUD Jasa Foto & Video / Jasa Desain
     Route::get('/services/{type}', [AdminServiceController::class, 'index'])->name('admin.services.index');

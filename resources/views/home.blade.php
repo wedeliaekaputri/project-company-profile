@@ -221,47 +221,32 @@
 
        
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-            <div class="bg-gray-50 border border-gray-300 p-6 rounded-none flex flex-col justify-between">
-                <p class="text-sm text-gray-700 mb-6 leading-relaxed">
-                    "Untuk kualitas foto, ga nyesel dengan harga yang pas dapat hasil yang oke. Secara keseluruhan saya suka dengan Jasafotojakarta.com, Thank you 🙂"
-                </p>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-none bg-gray-200 flex items-center justify-center text-gray-700 font-bold text-sm">KS</div>
-                    <div><h4 class="font-bold text-sm text-gray-900">Kaniwa Store</h4></div>
+            @forelse ($testimonials as $item)
+                @php
+                    $words = preg_split('/\s+/', trim($item->client_name));
+                    $initials = strtoupper(
+                        substr($words[0] ?? '', 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : substr($words[0] ?? '', 1, 1))
+                    );
+                    $label = $item->client_name . ($item->company && $item->company !== $item->client_name ? ', ' . $item->company : '');
+                @endphp
+                <div class="bg-gray-50 border border-gray-300 p-6 rounded-none flex flex-col justify-between">
+                    <p class="text-sm text-gray-700 mb-6 leading-relaxed">
+                        "{{ $item->message }}"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-none bg-gray-200 flex items-center justify-center text-gray-700 font-bold text-sm">
+                            {{ $initials }}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-gray-900">{{ $label }}</h4>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <div class="bg-gray-50 border border-gray-300 p-6 rounded-none flex flex-col justify-between">
-                <p class="text-sm text-gray-700 mb-6 leading-relaxed">
-                    "Thanks to Jasafotojakarta.com crew untuk hasil foto yang bagus, jernih. Editan foto juga bagus. Permintaan selesai pada deadline yang tepat. Sangat profesional. Semoga makin sukses kedepannya. Terima kasih!"
-                </p>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-none bg-gray-200 flex items-center justify-center text-gray-700 font-bold text-sm">CC</div>
-                    <div><h4 class="font-bold text-sm text-gray-900">Clara Claudia, Kimikimishop</h4></div>
+            @empty
+                <div class="md:col-span-2 bg-gray-50 border border-gray-300 p-6 rounded-none text-center text-sm text-gray-500">
+                    Belum ada data testimoni.
                 </div>
-            </div>
-
-            <div class="bg-gray-50 border border-gray-300 p-6 rounded-none flex flex-col justify-between">
-                <p class="text-sm text-gray-700 mb-6 leading-relaxed">
-                    "Terima kasih untuk pelayanan yang baik dan hasil yang oke banget. Bisnis kami jadi lebih mudah sekarang! Dengan pelayanan yang memuaskan seperti ini, saya yakin Jasafotojakarta.com akan nambah banyak kliennya."
-                </p>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-none bg-gray-200 flex items-center justify-center text-gray-700 font-bold text-sm">AD</div>
-                    <div><h4 class="font-bold text-sm text-gray-900">Ayub, PT Deherba Indonesia</h4></div>
-                </div>
-            </div>
-
-            <div class="bg-gray-50 border border-gray-300 p-6 rounded-none flex flex-col justify-between">
-                <p class="text-sm text-gray-700 mb-6 leading-relaxed">
-                    "Pas banget hasil foto plus editan untuk ke Timoer Shoes. Hasil fotonya bagus. Editannya detail, jadi look akhirnya mantaap. Pokoknya keren deh. Buat yang lagi nyari nyari studio foto produk langsung aja ke Jasafotojakarta.com. Highly recommended!"
-                </p>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-none bg-gray-200 flex items-center justify-center text-gray-700 font-bold text-sm">DS</div>
-                    <div><h4 class="font-bold text-sm text-gray-900">Dimas, Timoer Shoes</h4></div>
-                </div>
-            </div>
-
+            @endforelse
         </div>
 
     </div>

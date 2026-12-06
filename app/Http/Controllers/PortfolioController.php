@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Portfolio; 
+use App\Models\Testimonial;
 
 class PortfolioController extends Controller
 {
     public function home() {
-        return view('home');
+        $testimonials = Testimonial::latest()->get();
+
+        return view('home', compact('testimonials'));
     }
 
     public function jasaFotoVidio() {

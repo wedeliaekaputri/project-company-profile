@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Portfolio;
+use App\Models\Testimonial;
+use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -11,9 +13,11 @@ class AdminProjectController extends Controller
 {
     public function dashboard()
     {
-        $totalProjects = Portfolio::count();
+        $totalPortfolio = Portfolio::count();
+        $totalUsers = User::count();
+        $totalTestimonials = Testimonial::count();
 
-        return view('admin.index', compact('totalProjects'));
+        return view('admin.index', compact('totalPortfolio', 'totalUsers', 'totalTestimonials'));
     }
 
     public function index()
