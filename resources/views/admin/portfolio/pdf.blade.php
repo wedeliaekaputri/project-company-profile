@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Laporan Data Portfolio</title>
+    <title>Laporan Data Portofolio</title>
     <style>
         body {
             font-family: DejaVu Sans, sans-serif;
@@ -69,7 +69,7 @@
 </head>
 <body>
     <div class="header">
-        <h2>LAPORAN DATA PORTFOLIO</h2>
+        <h2>LAPORAN DATA PORTOFOLIO</h2>
         <p>JASAFOTOJAKARTA.COM — Dicetak pada {{ now()->format('d/m/Y H:i') }} WIB</p>
     </div>
 
@@ -110,7 +110,7 @@
                     <td>{{ $i + 1 }}</td>
                     <td>
                         @if ($resolvedPath)
-                            <img src="{{ $resolvedPath }}" alt="{{ $item->judul ?? $item->title ?? 'Gambar Portfolio' }}" class="portfolio-thumb">
+                            <img src="{{ $resolvedPath }}" alt="{{ $item->judul ?? $item->title ?? 'Gambar Portofolio' }}" class="portfolio-thumb">
                         @else
                             <span style="color: #64748b; font-size: 10px;">-</span>
                         @endif
@@ -128,14 +128,14 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8" style="text-align: center;">Belum ada data portfolio.</td>
+                    <td colspan="8" style="text-align: center;">Belum ada data portofolio.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
 
     <div class="footer">
-        Total Data: {{ $projects->count() }} Portfolio
+        Total Data: {{ $projects->count() }} Portofolio
     </div>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Portfolio - Admin</title>
+    <title>Tambah Portofolio - Admin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
@@ -145,8 +145,8 @@
 
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
-                        <label class="form-label fw-semibold">Judul Portfolio</label>
-                        <input type="text" name="judul" value="{{ old('judul') }}" class="form-control" placeholder="Masukkan judul portfolio" required>
+                        <label class="form-label fw-semibold">Judul Portofolio</label>
+                        <input type="text" name="judul" value="{{ old('judul') }}" class="form-control" placeholder="Masukkan judul portofolio" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Kategori</label>
