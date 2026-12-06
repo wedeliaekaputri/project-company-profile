@@ -77,6 +77,7 @@
             </a>
         </div>
         <div class="d-flex align-items-center gap-4">
+            <a href="{{ url('/') }}" target="_blank" class="text-white fw-semibold text-decoration-none">Lihat Website</a>
             <a href="{{ route('admin.dashboard') }}" class="text-white fw-semibold text-decoration-none">Dashboard</a>
 
             <div class="dropdown">
@@ -86,11 +87,16 @@
                         aria-expanded="false">
                     Administrator
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end shadow">
+                <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width: 210px;">
                     <li>
-                        <span class="dropdown-item-text small text-muted">
-                            {{ Auth::user()->email ?? 'admin@example.com' }}
-                        </span>
+                        <div class="dropdown-item-text">
+                            <div class="fw-bold" style="color: #111827;">
+                                {{ Auth::user()->name ?? 'Administrator' }}
+                            </div>
+                            <div class="small text-muted">
+                                {{ Auth::user()->email ?? 'admin@example.com' }}
+                            </div>
+                        </div>
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li>

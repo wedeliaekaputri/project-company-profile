@@ -11,6 +11,7 @@
         body {
             background-color: #f8fafc;
             margin: 0;
+            color: #1f2937;
         }
         .admin-topbar {
             background-color: #2563eb;
@@ -63,7 +64,6 @@
         .form-select,
         .alert,
         .badge,
-        .modal-content,
         .dropdown-menu {
             border-radius: 0 !important;
         }
@@ -78,6 +78,7 @@
             </a>
         </div>
         <div class="d-flex align-items-center gap-4">
+            <a href="{{ url('/') }}" target="_blank" class="text-white fw-semibold text-decoration-none">Lihat Website</a>
             <a href="{{ route('admin.dashboard') }}" class="text-white fw-semibold text-decoration-none">Dashboard</a>
 
             <div class="dropdown">
@@ -87,17 +88,22 @@
                         aria-expanded="false">
                     Administrator
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end shadow">
+                <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width: 210px;">
                     <li>
-                        <span class="dropdown-item-text small text-muted">
-                            {{ Auth::user()->email ?? 'admin@example.com' }}
-                        </span>
+                        <div class="dropdown-item-text">
+                            <div class="fw-bold" style="color: #111827;">
+                                {{ Auth::user()->name ?? 'Administrator' }}
+                            </div>
+                            <div class="small text-muted">
+                                {{ Auth::user()->email ?? 'admin@example.com' }}
+                            </div>
+                        </div>
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
                         <form method="POST" action="{{ route('admin.logout') }}" class="m-0">
                             @csrf
-                            <button type="submit" class="dropdown-item text-danger fw-semibold">
+                            <button type="submit" class="dropdown-item fw-semibold" style="color: #111827;">
                                 Logout
                             </button>
                         </form>
@@ -119,137 +125,133 @@
             <a href="{{ route('admin.users.index') }}" class="admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
                 Data Users
             </a>
-            <a href="{{ route('admin.testimonials.index') }}" class="admin-nav-link {{ request()->is('admin/testimonials*') ? 'active' : '' }}">Data Testimoni</a>
+            <a href="{{ route('admin.testimonials.index') }}" class="admin-nav-link {{ request()->is('admin/testimonials*') ? 'active' : '' }}">
+                Data Testimoni
+            </a>
         </aside>
 
         <main class="admin-content">
-            <div id="alertBox" class="alert alert-success d-none" role="alert"></div>
+            <div id="alertBox" class="alert alert-success d-none mb-4" role="alert"></div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <h1 class="fw-bold mb-0" style="font-size: 28px; color: #1f2937;">Data Users</h1>
-                <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-primary fw-semibold" style="background-color: #2563eb; border-color: #2563eb;" onclick="openAddModal()">
-                        Tambah User
-                    </button>
-                    <a href="{{ route('admin.users.exportPdf') }}" target="_blank" class="btn btn-danger fw-semibold">
-                        Cetak PDF
-                    </a>
+            <!-- Section Daftar / Tabel Users -->
+            <div id="usersListSection">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <div>
+                        <h1 class="fw-bold mb-1" style="font-size: 28px; color: #1f2937;">Data Users</h1>
+                        <p class="text-muted mb-0">Kelola data pengguna dan administrator sistem.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-primary fw-semibold" style="background-color: #2563eb; border-color: #2563eb;" onclick="showAddForm()">
+                            Tambah User
+                        </button>
+                        <a href="{{ route('admin.users.exportPdf') }}" target="_blank" class="btn btn-danger fw-semibold">
+                            Cetak PDF
+                        </a>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="usersTable" class="table table-bordered table-hover align-middle w-100">
+                        <thead class="table-light">
+                            <tr>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
                 </div>
             </div>
 
-            <div class="table-responsive">
-                <table id="usersTable" class="table table-bordered table-hover align-middle w-100">
-                    <thead class="table-light">
-                        <tr>
-                            <th>No</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Address</th>
-                            <th>Role</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="usersTableBody"></tbody>
-                </table>
+            <!-- Section Tambah User (Full Halaman Putih) -->
+            <div id="addUserSection" class="d-none">
+                <h1 class="fw-bold mb-1" style="font-size: 28px; color: #1f2937;">Tambah User</h1>
+                <p class="text-muted mb-4">Masukkan data pengguna baru ke dalam sistem.</p>
+
+                <form id="addUserForm" style="max-width: 640px;">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Name *</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email *</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Password *</label>
+                        <input type="password" name="password" class="form-control" required minlength="6">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Phone</label>
+                        <input type="text" name="phone" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Address</label>
+                        <textarea name="address" rows="3" class="form-control"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Role</label>
+                        <select name="role" class="form-select">
+                            <option value="">Pilih Role</option>
+                            <option value="admin">admin</option>
+                            <option value="user">user</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-semibold px-4" style="background-color: #2563eb; border-color: #2563eb;">Simpan</button>
+                        <button type="button" class="btn btn-danger fw-semibold px-4" onclick="showListSection()">Batal</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Section Edit User (Full Halaman Putih) -->
+            <div id="editUserSection" class="d-none">
+                <h1 class="fw-bold mb-1" style="font-size: 28px; color: #1f2937;">Edit User</h1>
+                <p class="text-muted mb-4">Perbarui informasi akun pengguna.</p>
+
+                <form id="editUserForm" style="max-width: 640px;">
+                    <input type="hidden" name="id" id="editUserId">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Name *</label>
+                        <input type="text" name="name" id="editName" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email *</label>
+                        <input type="email" name="email" id="editEmail" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Password</label>
+                        <input type="password" name="password" id="editPassword" class="form-control" minlength="6" placeholder="Kosongkan jika tidak diubah">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Phone</label>
+                        <input type="text" name="phone" id="editPhone" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Address</label>
+                        <textarea name="address" id="editAddress" rows="3" class="form-control"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Role</label>
+                        <select name="role" id="editRole" class="form-select">
+                            <option value="admin">admin</option>
+                            <option value="user">user</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-semibold px-4" style="background-color: #2563eb; border-color: #2563eb;">Update</button>
+                        <button type="button" class="btn btn-danger fw-semibold px-4" onclick="showListSection()">Batal</button>
+                    </div>
+                </form>
             </div>
         </main>
-    </div>
-
-    <!-- Modal Tambah User -->
-    <div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form id="addUserForm">
-                    <div class="modal-header">
-                        <h5 class="modal-title fw-bold">Tambah User</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Name</label>
-                            <input type="text" name="name" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Email</label>
-                            <input type="email" name="email" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Password</label>
-                            <input type="password" name="password" class="form-control" required minlength="6">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Phone</label>
-                            <input type="text" name="phone" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Address</label>
-                            <textarea name="address" rows="3" class="form-control"></textarea>
-                        </div>
-                        <div class="mb-0">
-                            <label class="form-label fw-semibold">Role</label>
-                            <select name="role" class="form-select">
-                                <option value="">Pilih Role</option>
-                                <option value="admin">admin</option>
-                                <option value="user">user</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary fw-semibold" style="background-color: #2563eb; border-color: #2563eb;">Simpan</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Edit User -->
-    <div class="modal fade" id="editUserModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form id="editUserForm">
-                    <input type="hidden" name="id" id="editUserId">
-                    <div class="modal-header">
-                        <h5 class="modal-title fw-bold">Edit User</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Name</label>
-                            <input type="text" name="name" id="editName" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Email</label>
-                            <input type="email" name="email" id="editEmail" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Password</label>
-                            <input type="password" name="password" id="editPassword" class="form-control" minlength="6" placeholder="Kosongkan jika tidak diubah">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Phone</label>
-                            <input type="text" name="phone" id="editPhone" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Address</label>
-                            <textarea name="address" id="editAddress" rows="3" class="form-control"></textarea>
-                        </div>
-                        <div class="mb-0">
-                            <label class="form-label fw-semibold">Role</label>
-                            <select name="role" id="editRole" class="form-select">
-                                <option value="admin">admin</option>
-                                <option value="user">user</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-warning text-white fw-semibold">Update</button>
-                    </div>
-                </form>
-            </div>
-        </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -259,14 +261,33 @@
     <script>
         const API_TOKEN = @json($token ?? '');
         let dtInstance = null;
-        let addModal = null;
-        let editModal = null;
 
         function showAlert(msg, type = 'success') {
             const box = document.getElementById('alertBox');
-            box.className = `alert alert-${type}`;
+            box.className = `alert alert-${type} mb-4`;
             box.textContent = msg;
             box.classList.remove('d-none');
+        }
+
+        function hideAlert() {
+            document.getElementById('alertBox').classList.add('d-none');
+        }
+
+        function showListSection() {
+            document.getElementById('addUserSection').classList.add('d-none');
+            document.getElementById('editUserSection').classList.add('d-none');
+            document.getElementById('usersListSection').classList.remove('d-none');
+            if (dtInstance) {
+                dtInstance.columns.adjust();
+            }
+        }
+
+        function showAddForm() {
+            hideAlert();
+            document.getElementById('addUserForm').reset();
+            document.getElementById('usersListSection').classList.add('d-none');
+            document.getElementById('editUserSection').classList.add('d-none');
+            document.getElementById('addUserSection').classList.remove('d-none');
         }
 
         function headersWithAuth(extra = {}) {
@@ -312,7 +333,7 @@
                     </td>
                     <td>
                         <div class="d-flex flex-column gap-1">
-                            <button type="button" class="btn btn-warning btn-sm text-white fw-semibold" onclick="openEditModal(${u.id})">Edit</button>
+                            <button type="button" class="btn btn-warning btn-sm text-white fw-semibold" onclick="openEditForm(${u.id})">Edit</button>
                             <button type="button" class="btn btn-danger btn-sm fw-semibold" onclick="deleteUser(${u.id})">Hapus</button>
                         </div>
                     </td>
@@ -330,11 +351,6 @@
             }
         }
 
-        function openAddModal() {
-            document.getElementById('addUserForm').reset();
-            addModal.show();
-        }
-
         document.getElementById('addUserForm').addEventListener('submit', async function (e) {
             e.preventDefault();
             const fd = new FormData(this);
@@ -347,7 +363,7 @@
             const json = await res.json();
 
             if (res.ok) {
-                addModal.hide();
+                showListSection();
                 await fetchUsers();
                 showAlert(json.message || 'User berhasil ditambahkan.', 'success');
             } else {
@@ -355,7 +371,8 @@
             }
         });
 
-        async function openEditModal(id) {
+        async function openEditForm(id) {
+            hideAlert();
             const res = await fetch(`/api/users/${id}`, {
                 method: 'GET',
                 headers: headersWithAuth(),
@@ -376,7 +393,9 @@
             document.getElementById('editAddress').value = u.address || '';
             document.getElementById('editRole').value = u.role || 'user';
 
-            editModal.show();
+            document.getElementById('usersListSection').classList.add('d-none');
+            document.getElementById('addUserSection').classList.add('d-none');
+            document.getElementById('editUserSection').classList.remove('d-none');
         }
 
         document.getElementById('editUserForm').addEventListener('submit', async function (e) {
@@ -403,7 +422,7 @@
             const json = await res.json();
 
             if (res.ok) {
-                editModal.hide();
+                showListSection();
                 await fetchUsers();
                 showAlert(json.message || 'User berhasil diperbarui.', 'success');
             } else {
@@ -439,8 +458,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-            addModal = new bootstrap.Modal(document.getElementById('addUserModal'));
-            editModal = new bootstrap.Modal(document.getElementById('editUserModal'));
             initDataTable();
             fetchUsers();
         });

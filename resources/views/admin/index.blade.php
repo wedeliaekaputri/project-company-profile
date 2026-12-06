@@ -242,16 +242,13 @@
 
             <div class="dash-panel">
                 <div class="fw-bold mb-1" style="font-size: 16px; color: #0f172a;">Aksi Cepat</div>
-                <p class="text-muted small mb-3">Pintasan untuk menambah data baru, mengunduh laporan PDF, atau mengatur data sistem.</p>
+                <p class="text-muted small mb-3">Pintasan untuk menambah data baru atau mengatur data sistem.</p>
                 <div class="d-flex flex-wrap gap-2">
                     <a href="{{ route('admin.projects.create') }}" class="btn btn-primary fw-semibold px-3 py-2" style="background-color: #2563eb; border-color: #2563eb;">
                         + Tambah Portofolio
                     </a>
                     <a href="{{ route('admin.testimonials.create') }}" class="btn btn-primary fw-semibold px-3 py-2" style="background-color: #ea580c; border-color: #ea580c;">
                         + Tambah Testimoni
-                    </a>
-                    <a href="{{ route('admin.projects.exportPdf') }}" class="btn btn-danger fw-semibold px-3 py-2">
-                        Cetak PDF Portofolio
                     </a>
                     <a href="{{ url('/admin/users') }}" class="btn btn-dark fw-semibold px-3 py-2">
                         Kelola Users
